@@ -253,8 +253,8 @@ export default function P3Menu({ onNavigate, sfxMuted = true }) {
 
 			<div className="p3-overlay">
 				<div className="p3-name-tag">
-					<span>walid's</span>
-					<span>persona</span>
+					<span>FUN's</span>
+					<span>Persona</span>
 				</div>
 				<div className="p3-stripe" />
 				<div className="p3-stripe2" />

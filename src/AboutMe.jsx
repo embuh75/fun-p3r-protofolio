@@ -1,22 +1,12 @@
 import { useEffect, useRef } from "react";
 import bgVideo from "./assets/main1.optimized.mp4";
-import mainm from "./assets/mainm.jpeg";
+import mainm from "./assets/avatar/ibuki.gif";
 import BackgroundVideo from "./components/BackgroundVideo";
 import MobileBackButton from "./components/MobileBackButton";
 import { PROFILE, SOCIAL_LINKS } from "./data/portfolioData";
 import { usePersonaSfx } from "./lib/usePersonaSfx";
 import { useSafeBackNavigation } from "./lib/useSafeBackNavigation";
 import { useNavigate } from "react-router-dom";
-
-const ABOUT_TEXT =
-	"CS Student coding random projects and doing CTFs for fun. I make random things - check out the repos.";
-
-const QUICK_FACTS = [
-	"Computer Science student at ESI Algiers",
-	"Builds web projects with React and FastAPI",
-	"Active in CTF challenges and writeups",
-	"Interested in realtime apps, tools, and graphics experiments",
-];
 
 const GITHUB_LINK = SOCIAL_LINKS.find((item) => item.label === "GitHub")?.href;
 
@@ -92,6 +82,7 @@ export default function AboutMe({ mediaMuted = true, sfxMuted = true }) {
 
 		window.addEventListener("keydown", onKeyDown);
 		return () => window.removeEventListener("keydown", onKeyDown);
+	// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goBack, navigate, playBack, playConfirm, playHover]);
 
 	return (
@@ -507,13 +498,13 @@ export default function AboutMe({ mediaMuted = true, sfxMuted = true }) {
 						<div>
 							<h1 className="about-name">{PROFILE.name}</h1>
 							<div className="about-tagline">{PROFILE.tagline}</div>
-							<p className="about-text">{ABOUT_TEXT}</p>
+							<p className="about-text">{PROFILE.bio}</p>
 						</div>
 					</div>
 
-					<h3 className="about-section-title">What I Work On</h3>
+					<h3 className="about-section-title">Facts About Me</h3>
 					<ul className="about-facts">
-						{QUICK_FACTS.map((fact) => (
+						{PROFILE.facts.map((fact) => (
 							<li key={fact}>{fact}</li>
 						))}
 					</ul>
