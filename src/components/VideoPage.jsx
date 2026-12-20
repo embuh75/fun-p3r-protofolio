@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-import BackgroundVideo from "./components/BackgroundVideo";
-import MobileBackButton from "./components/MobileBackButton";
-import { usePersonaSfx } from "./lib/usePersonaSfx";
-import { useSafeBackNavigation } from "./lib/useSafeBackNavigation";
+import BackgroundVideo from "./BackgroundVideo";
+import MobileBackButton from "./MobileBackButton";
+import { usePersonaSfx } from "../lib/usePersonaSfx";
+import { useSafeBackNavigation } from "../lib/useSafeBackNavigation";
 
 export default function VideoPage({ src, mediaMuted = true, sfxMuted = true }) {
 	const { goBack } = useSafeBackNavigation("/");

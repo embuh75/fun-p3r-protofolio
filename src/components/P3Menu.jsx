@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { usePersonaSfx } from "./lib/usePersonaSfx";
+import { usePersonaSfx } from "../lib/usePersonaSfx";
 
 const ITEMS = [
 	{
