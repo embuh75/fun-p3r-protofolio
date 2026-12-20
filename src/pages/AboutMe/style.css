@@ -1,7 +1,7 @@
 .about-root {
   position: relative;
-  min-height: 100vh;
-  height: 100dvh;
+  height: 100vh; /* cadangan untuk browser lama */
+  height: 100dvh; /* tinggi area yang benar-benar terlihat di HP */
   overflow: hidden;
 }
 
@@ -258,20 +258,21 @@
 }
 
 @media (max-width: 1150px) {
-  .about-root {
-    height: auto;
-    overflow: auto;
-  }
-
+  /* Tinggi halaman tetap setinggi layar (seperti di desktop) dan yang di-scroll
+     adalah panel, bukan dokumen. Jadi scroll tidak bergantung pada overflow milik
+     html/body/#root/#menu-screen yang mungkin dikunci di CSS global. */
   .about-shell {
     grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr); /* menu seukuran isinya, panel mengisi sisa layar */
     padding-bottom: 18px;
-    height: auto;
+    height: 100%;
   }
 
   .about-panel {
-    max-height: none;
     height: auto;
+    align-self: stretch;
+    min-height: 0;
+    max-height: none;
   }
 
   .about-hero {
@@ -286,11 +287,13 @@
 @media (max-width: 760px) {
   .about-shell {
     padding: 86px 12px 12px 12px;
+    grid-template-rows: minmax(0, 1fr);
     gap: 12px;
   }
 
   .about-menu {
     padding: 12px;
+    display: none;
   }
 
   .about-menu-title {
@@ -381,5 +384,13 @@
 
   .about-section-title {
     margin-top: 12px;
+  }
+}
+
+/* Perangkat sentuh tidak punya keyboard: sembunyikan petunjuk tombol supaya panel punya ruang */
+@media (hover: none) and (pointer: coarse) {
+  .about-menu-hint,
+  .about-controls {
+    display: none;
   }
 }

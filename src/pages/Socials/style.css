@@ -801,6 +801,7 @@
     bottom: 10px;
     align-items: stretch;
     gap: 6px;
+    display: none;
   }
   .sc-footer-row {
     justify-content: space-between;
